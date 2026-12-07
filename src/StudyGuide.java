@@ -96,7 +96,16 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+      if (root == null)
+      {
+        return 0;
+      }
+      int sum = 0;
+      if (root.data % 2 == 0 && root.left == null && root.right == null)
+      {
+        sum = root.data;
+      }
+      return sum + sumEvenLeaves(root.left) + sumEvenLeaves(root.right);
   }
 
   /**
@@ -117,9 +126,21 @@ public class StudyGuide {
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
   public static int sumOddBranches(TreeNode root) {
-    return 0;
+    if (root == null)
+    {
+      return 0;
+    }
+    int sum = 0;
+    if (root.left == null && root.right == null)
+    {
+      return 0;
+    }
+    if (root.data % 2 != 0)
+    {
+      sum = root.data;
+    }
+    return sum + sumOddBranches(root.left) + sumOddBranches(root.right);
   }
-
   /**
    * Returns a map containing each value in the list along with the
    * number of times it shows up.
