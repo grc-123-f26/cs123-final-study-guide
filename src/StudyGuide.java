@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -19,7 +21,18 @@ public class StudyGuide {
    * @return the sum of the elements at odd indexes, or 0 if there are none
    */
   public static int sumOddIndexes(ListNode head) {
-    return 0;
+    ListNode curr = head;
+    int index = 0;
+    int sum = 0;
+
+    while (curr != null){
+      if (index % 2 != 0){
+        sum += curr.data;
+      }
+      curr = curr.next;
+      index++;
+    }
+    return sum;
   }
 
   /**
@@ -34,7 +47,26 @@ public class StudyGuide {
    * @return the largest of the last 3 values in the list
    */
   public static int maxOfLastThree(ListNode head) {
-    return 0;
+    ListNode curr = head;
+    int length = 0;
+    while (curr != null){
+      curr = curr.next;
+      length++;
+    }
+
+    curr = head;
+    for (int i = 0; i < length - 3; i++) {
+      curr = curr.next;
+    }
+    int max = curr.data;
+
+    while (curr != null){
+      if (max < curr.data){
+        max = curr.data;
+      }
+      curr = curr.next;
+    }
+    return max;
   }
 
   /**
@@ -55,7 +87,18 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+      if (root == null){
+        return 0;
+      }
+      int sum = 0;
+      if(root.left == null && root.right == null){
+        if(root.data % 2 == 0){
+          sum += root.data;
+        }
+        return sum;
+
+      }
+      return sumEvenLeaves(root.left) + sumEvenLeaves(root.right);
   }
 
   /**
@@ -76,7 +119,16 @@ public class StudyGuide {
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
   public static int sumOddBranches(TreeNode root) {
-    return 0;
+      if (root == null){
+        return 0;
+      }
+      int sum = 0;
+      if(root.left != null || root.right != null){
+        if(root.data % 2 != 0){
+          sum += root.data;
+        }
+      }
+      return sum + sumOddBranches(root.left) + sumOddBranches(root.right);
   }
 
   /**
@@ -91,7 +143,18 @@ public class StudyGuide {
    * @return a map from each value in the list to its number of occurrences
    */
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
-    return null;
+    Map<Integer, Integer> count = new HashMap<>();
+    ListNode curr = head;
+
+    while (curr != null){
+      if (count.containsKey(curr.data)){
+        count.put(curr.data, count.get(curr.data) + 1);
+      }else{
+      count.put(curr.data, 1);
+      }
+      curr = curr.next;
+    }
+    return count;
   }
 
   /**
@@ -113,9 +176,57 @@ public class StudyGuide {
    * @return "list" if the list has a higher range, "tree" if the tree
    *         has a higher range (there will not be a tie)
    */
-  public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+
+  /*I had a big struggle with the tree part and was very confuesed on how to collect the highest and lowest
+  but after looking at my notes i thought i could use an arraylist to store the values and then in the main method just call it there and compare. */
+    private static void collect (TreeNode root, ArrayList<Integer> values){
+    if (root == null){
+      return;
+    }
+    values.add(root.data);
+    collect(root.left, values);
+    collect(root.right, values);
+
   }
+  
+  public static String higherRange(ListNode head, TreeNode root) {
+    ListNode curr = head;
+    int lLowest = curr.data;
+    int lHighest = curr.data;
+
+    curr = curr.next;
+    while (curr != null){
+      if (curr.data > lHighest){
+        lHighest = curr.data;
+      }if (curr.data < lLowest){
+        lLowest = curr.data;
+      }
+      curr = curr.next;
+    }
+    int lRange = lHighest - lLowest;
+
+    ArrayList<Integer> values = new ArrayList<>();
+    collect(root, values);
+    int TMin = values.get(0);
+    int TMax = values.get(0);
+
+    for (int value : values){
+      if(value > TMax){
+        TMax = value;
+      }if(value < TMin){
+        TMin = value;
+      }
+    }
+    int tRange = TMax - TMin;
+    if (lRange > tRange){
+      return "list";
+    }
+    return "tree";
+    
+  }
+
+
+
 
   /**
    * Returns which has a higher average value: the given linked list or
@@ -135,7 +246,44 @@ public class StudyGuide {
    * @return "list" if the list has a higher average, "tree" if the tree
    *         has a higher average (there will not be a tie)
    */
-  public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
+
+
+  /*  for this problem i struggled a bit with trying to find the average for the tree and ended up using helper methods 
+      to help me solve it. i ended up making every int a double so i wouldnt need to convert them last minute and it turned out fine. i think i'll
+      review some more on the trees and how to do stuff like this.
+  */
+  private static int Treesum(TreeNode root){
+  if(root == null){
+    return 0;
   }
+  return root.data + Treesum(root.left) + Treesum(root.right);
 }
+private static double Treecount(TreeNode root){
+  if(root == null){
+    return 0.0;
+
+  }
+  return 1 + Treecount(root.left) + Treecount(root.right);
+}
+  public static String higherAverage(ListNode head, TreeNode root) {
+    ListNode curr = head;
+    double sum = 0;
+    double length = 0;
+    while (curr != null) {
+      sum += curr.data;
+      curr = curr.next;
+      length++;
+    }
+
+
+    double listAve = sum / length;
+    double treeAve = Treesum(root)/Treecount(root);
+
+    if (treeAve < listAve){
+      return "list";
+    }
+    return "tree";
+
+}
+}
+
