@@ -95,7 +95,22 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+      if (root == null) return 0; 
+      // forgot return value on paper
+      // and changed node -> root from paper
+
+      int sum = 0;
+
+      if (root.left == null && root.right == null) {
+        if (root.data % 2 == 0) {
+          sum += root.data;
+        }
+      }
+
+      int leftTree = sumEvenLeaves(root.left);
+      int rightTree = sumEvenLeaves(root.right);
+
+      return sum + leftTree + rightTree;
   }
 
   /**
