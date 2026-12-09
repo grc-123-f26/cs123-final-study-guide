@@ -19,7 +19,18 @@ public class StudyGuide {
    * @return the sum of the elements at odd indexes, or 0 if there are none
    */
   public static int sumOddIndexes(ListNode head) {
-    return 0;
+    int index = 0;
+    int sum = 0;
+    //c is short for current << how I handwrote it
+    ListNode c = head;
+    while (c != null) {
+      if (index % 2 != 0) {
+        sum += c.data;
+      }
+      index++;
+      c = c.next;
+    }
+    return sum;
   }
 
   /**
@@ -34,7 +45,23 @@ public class StudyGuide {
    * @return the largest of the last 3 values in the list
    */
   public static int maxOfLastThree(ListNode head) {
-    return 0;
+    if (head == null) return 0;
+    ListNode c = head;
+    int max = c.data;
+    int count = 0;
+    while (c != null) {
+      count++;
+      c = c.next;
+    }
+    c = head;
+    int index = 0;
+    while (index != count - 3) {
+      c = c.next;
+      if (c.data > max) {
+        max = c.data;
+      }
+    }
+    return max;
   }
 
   /**
