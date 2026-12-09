@@ -162,15 +162,29 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    
-    return null;
+    int smallest = head.data;
+    int largest = head.data;
+    ListNode c = head;
+    while (c != null) {
+      if (c.data < smallest) {
+        smallest = c.data;
+      }
+      if (c.data > largest) {
+        largest = c.data;
+      }
+      c = c.next;
+    }
+    //Determine the ranges
+    int lRange = Math.abs(largest - smallest);
+    int tRange = Math.abs(largestTN(root) - smallestTN(root));
+    if (lRange > tRange) {
+      return "list";
+    }
+    return "tree";
   }
   private static int smallestTN(TreeNode root) {
-    int smallest = root.data;
     if (root == null) return Integer.MAX_VALUE;
-    if (root.data < smallest) {
-      smallest = root.data;
-    }
+    int smallest = root.data;
     int l = smallestTN(root.left);
     int r = smallestTN(root.right);
     if (l < smallest) smallest = l;
@@ -178,15 +192,12 @@ public class StudyGuide {
     return smallest;
   }
   private static int largestTN(TreeNode root) {
-    int largest = root.data;
     if (root == null) return Integer.MIN_VALUE;
-    if (root.data < largest) {
-      largest = root.data;
-    }
+    int largest = root.data;
     int l = largestTN(root.left);
     int r = largestTN(root.right);
-    if (l < largest) largest = l;
-    if (r < largest) largest = r;
+    if (l > largest) largest = l;
+    if (r > largest) largest = r;
     return largest;
   }
 
