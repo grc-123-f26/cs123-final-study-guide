@@ -162,7 +162,32 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
+    
     return null;
+  }
+  private static int smallestTN(TreeNode root) {
+    int smallest = root.data;
+    if (root == null) return Integer.MAX_VALUE;
+    if (root.data < smallest) {
+      smallest = root.data;
+    }
+    int l = smallestTN(root.left);
+    int r = smallestTN(root.right);
+    if (l < smallest) smallest = l;
+    if (r < smallest) smallest = r;
+    return smallest;
+  }
+  private static int largestTN(TreeNode root) {
+    int largest = root.data;
+    if (root == null) return Integer.MIN_VALUE;
+    if (root.data < largest) {
+      largest = root.data;
+    }
+    int l = largestTN(root.left);
+    int r = largestTN(root.right);
+    if (l < largest) largest = l;
+    if (r < largest) largest = r;
+    return largest;
   }
 
   /**
