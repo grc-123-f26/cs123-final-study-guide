@@ -21,7 +21,7 @@ public class StudyGuide {
   public static int sumOddIndexes(ListNode head) {
     int index = 0;
     int sum = 0;
-    //c is short for current << how I handwrote it
+    //c is short for current << as is written on paper
     ListNode c = head;
     while (c != null) {
       if (index % 2 != 0) {
@@ -86,7 +86,16 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+    int sum = 0;
+    if (root == null) {return 0;}
+    if (root.left == null && root.right == null && root.data % 2 == 0) {
+      sum += root.data;
+    }
+    //note: l is short for left, r is short for right << as is written on paper
+    int l = sumEvenLeaves(root.left);
+    int r = sumEvenLeaves(root.right);
+    sum += l + r;
+    return sum;
   }
 
   /**
