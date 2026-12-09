@@ -199,7 +199,39 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+    int min = head.data;
+    int max = head.data;
+    ListNode current = head;
+
+    while (current != null) {
+      if (current.data < min) min = current.data;
+      if (current.data > max) max = current.data;
+      current = current.next;
+    }
+
+    int listRange = max - min;
+
+    int treeRange = maxTree(root) - minTree(root);
+
+    return listRange > treeRange ? "list" : "tree";
+  }
+
+  //min
+  // changed intial return value from 0 -> MAX_VALUE
+  // removed if statement
+  private static int minTree(TreeNode root) {
+    if (root == null) return Integer.MAX_VALUE; 
+    int leftTree = minTree(root.left);
+    int rightTree = minTree(root.right);
+    return Math.min(root.data, Math.min(leftTree, rightTree));
+  }
+
+  //max
+  private static int maxTree(TreeNode root) {
+    if (root == null) return Integer.MIN_VALUE;
+    int leftTree = maxTree(root.left);
+    int rightTree = maxTree(root.right);
+    return Math.max(root.data, Math.max(leftTree, rightTree));
   }
 
   /**
