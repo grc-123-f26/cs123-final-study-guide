@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Stack;
 
 /**
  * Each method below corresponds to one problem on the study guide.
@@ -170,7 +171,53 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+    int rangeTree = 0;
+    int rangeList = 0;
+    int treeHigh = Integer.MIN_VALUE;
+    int treeLow = Integer.MAX_VALUE;
+    int listHigh = Integer.MIN_VALUE;
+    int listLow = Integer.MAX_VALUE;
+    TreeNode treeCur = root;
+    ListNode listCur = head;
+
+    if (root == null || head == null) {
+      return null;
+    }
+
+    while (listCur != null){
+      if (listCur.data < listLow) {
+        listLow = listCur.data;
+      }
+      if (listCur.data > listHigh) {
+        listHigh = listCur.data;
+      }
+      listCur = listCur.next;
+    }
+
+    Stack<TreeNode> stack = new Stack<>();
+    stack.push(treeCur);
+
+    while (!stack.isEmpty()) {
+      treeCur = stack.pop();
+      if (treeCur != null) {
+        if (treeCur.data > treeHigh) {
+          treeHigh = treeCur.data;
+        }
+        if (treeCur.data < treeLow) {
+          treeLow = treeCur.data;
+        }
+        stack.push(treeCur.left);
+        stack.push(treeCur.right);
+      }
+    }
+    rangeList = listHigh - listLow;
+    rangeTree = treeHigh - treeLow;
+
+    if (rangeList > rangeTree) {
+      return "list";
+    } else {
+      return "tree";
+    }
   }
 
   /**
