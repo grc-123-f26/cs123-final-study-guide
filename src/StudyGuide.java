@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -19,7 +20,17 @@ public class StudyGuide {
    * @return the sum of the elements at odd indexes, or 0 if there are none
    */
   public static int sumOddIndexes(ListNode head) {
-    return 0;
+    int sum = 0;
+    int index = 0;
+    ListNode current = head;
+    while (current != null) {
+      if (index % 2 == 1) {
+        sum += current.data;
+      }
+      index++;
+      current = current.next;
+    }
+    return sum;
   }
 
   /**
@@ -34,7 +45,14 @@ public class StudyGuide {
    * @return the largest of the last 3 values in the list
    */
   public static int maxOfLastThree(ListNode head) {
-    return 0;
+    ListNode current = head;
+    while (current.next.next.next != null) {
+      current = current.next;
+    }
+    int a = current.data;
+    int b = current.next.data;
+    int c = current.next.next.data;
+    return Math.max(a, Math.max(b, c));
   }
 
   /**
@@ -55,8 +73,17 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
-  }
+      if (root == null) {
+          return 0;
+      }
+      if (root.left == null && root.right == null) { 
+        if (root.data % 2 == 0) {
+            return root.data;
+        }
+            return 0;
+        }
+      return sumEvenLeaves(root.left) + sumEvenLeaves(root.right);
+    }
 
   /**
    * Returns the sum of the branch nodes with odd values in the tree.
@@ -76,7 +103,17 @@ public class StudyGuide {
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
   public static int sumOddBranches(TreeNode root) {
-    return 0;
+    if (root == null) {
+        return 0;
+    }
+    if (root.left == null && root.right == null) { 
+        return 0;
+    }
+    int sum = 0;
+    if (root.data % 2 != 0) {
+        sum += root.data;
+  }
+  return sum + sumOddBranches(root.left) + sumOddBranches(root.right);
   }
 
   /**
@@ -91,7 +128,14 @@ public class StudyGuide {
    * @return a map from each value in the list to its number of occurrences
    */
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
-    return null;
+    Map<Integer, Integer> countMap = new HashMap<>();
+    ListNode current = head;
+    while (current != null) {
+      int value = current.data;
+      countMap.put(value, countMap.getOrDefault(value, 0) + 1);
+      current = current.next;
+    }
+    return countMap;
   }
 
   /**
@@ -114,7 +158,40 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+    int listRange = getRange(head);
+    int treeRange = getRange(root);
+    return listRange > treeRange ? "list" : "tree";
+  }
+  private static int getRange(ListNode head) {
+    int min = Integer.MAX_VALUE;
+    int max = Integer.MIN_VALUE;
+    ListNode current = head;
+    while (current != null) {
+      min = Math.min(min, current.data);
+      max = Math.max(max, current.data);
+      current = current.next;
+    }
+    return max - min;
+  }
+  private static int getRange(TreeNode root) {
+    if (root == null) {
+      return 0;
+    }
+    int min = getMin(root);
+    int max = getMax(root);
+    return max - min;
+  }
+  private static int getMin(TreeNode root) {
+    if (root == null) { 
+      return Integer.MAX_VALUE;
+    }
+    return Math.min(root.data, Math.min(getMin(root.left), getMin(root.right)));
+  }
+  private static int getMax(TreeNode root) {
+    if (root == null) {
+      return Integer.MIN_VALUE;
+    }
+    return Math.max(root.data, Math.max(getMax(root.left), getMax(root.right)));
   }
 
   /**
@@ -136,6 +213,39 @@ public class StudyGuide {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
+    double listAverage = getAverage(head);
+    double treeAverage = getAverage(root);
+    return listAverage > treeAverage ? "list" : "tree";
+  }
+  private static double getAverage(TreeNode root) {
+    if (root == null) {
+      return 0;
+    }
+    int sum = root.data + getSum(root.left) + getSum(root.right);
+    int count = 1 + getCount(root.left) + getCount(root.right);
+    return (double) sum / count;
+  }
+  private static int getSum(TreeNode root) {
+    if (root == null) {
+      return 0;
+    }
+    return root.data + getSum(root.left) + getSum(root.right);
+  }
+  private static int getCount(TreeNode root) {
+    if (root == null) {
+      return 0;
+    }
+    return 1 + getCount(root.left) + getCount(root.right);
+  }
+  private static double getAverage(ListNode head) {
+    int sum = 0;
+    int count = 0;
+    ListNode current = head;
+    while (current != null) {
+      sum += current.data;
+      count++;
+      current = current.next;
+    }
+    return (double) sum / count;
   }
 }
