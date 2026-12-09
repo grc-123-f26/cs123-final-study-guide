@@ -221,6 +221,30 @@ public class StudyGuide {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
+    int listSum = 0;
+    int listCount = 0;
+    ListNode curr = head;
+    while(curr != null) {
+      listSum += curr.data;
+      listCount++;
+      curr = curr.next;
+    }
+    
+    double listAvg = (double) listSum / listCount;
+    double treeAvg = (double) treeSum(root) / treeCount(root);
+
+    return listAvg > treeAvg ? "list" : "tree";
   }
+
+  private static int treeSum(TreeNode node) {
+    if (node == null) return 0;
+    return node.data + treeSum(node.left) + treeSum(node.right);
+}
+
+private static int treeCount(TreeNode node) {
+    if (node == null) return 0;
+    return 1 + treeCount(node.left) + treeCount(node.right);
+}
+
+
 }
