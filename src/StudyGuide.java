@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -19,7 +20,17 @@ public class StudyGuide {
    * @return the sum of the elements at odd indexes, or 0 if there are none
    */
   public static int sumOddIndexes(ListNode head) {
-    return 0;
+        int countOdd = 0;
+    int countSum = 0;
+    ListNode current = head;
+    while(current != null){
+    if(countOdd % 2 != 0){
+  countSum += current.data;  
+ }
+    countOdd++;
+    current = current.next;
+}
+   return countSum;
   }
 
   /**
@@ -33,8 +44,21 @@ public class StudyGuide {
    *             contain at least 4 values
    * @return the largest of the last 3 values in the list
    */
-  public static int maxOfLastThree(ListNode head) {
-    return 0;
+  public static int maxOfLastThree(ListNode head) 
+  {
+    ListNode current = head;
+    if(current == null){return 0;}
+    while (current.next.next.next != null) {
+        current = current.next;
+    }
+   int LargestN = current.data;
+   while(current != null){
+ if(current.data > LargestN){
+   LargestN = current.data;
+}
+ current = current.next;
+   }
+    return LargestN;
   }
 
   /**
@@ -55,7 +79,16 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+    if (root == null) {
+        return 0;
+    }
+
+    if (root.left == null && root.right == null) {
+        if (root.data % 2 == 0) {
+            return root.data;
+        }
+    }
+    return sumEvenLeaves(root.left) + sumEvenLeaves(root.right);
   }
 
   /**
@@ -76,7 +109,18 @@ public class StudyGuide {
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
   public static int sumOddBranches(TreeNode root) {
-    return 0;
+        if (root == null) {
+        return 0;
+    }
+
+    int sum = 0;
+
+    if (root.left != null || root.right != null) {
+        if (root.data % 2 != 0) {
+            sum = root.data;
+        }
+    }
+    return sum + sumOddBranches(root.left) +    sumOddBranches(root.right);
   }
 
   /**
@@ -91,7 +135,18 @@ public class StudyGuide {
    * @return a map from each value in the list to its number of occurrences
    */
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
-    return null;
+        Map<Integer, Integer> map = new HashMap<>();
+    ListNode current = head;
+
+    while (current != null) {
+        if (map.containsKey(current.data)) {
+            map.put(current.data, map.get(current.data) + 1);
+        } else {
+            map.put(current.data, 1);
+        }
+        current = current.next;
+    }
+    return map;
   }
 
   /**
@@ -114,8 +169,48 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+       ListNode current = head;
+    int listMax = head.data;
+    int listMin = head.data;
+
+    while (current != null) {
+        if (current.data > listMax) {
+            listMax = current.data;
+        }
+
+        if (current.data < listMin) {
+            listMin = current.data;
+        }
+
+        current = current.next;
+    }
+
+    long listRange = (long) listMax - listMin;
+    long treeRange = (long) treeMax(root) - treeMin(root);
+
+    if (listRange > treeRange) {
+        return "list";
+    } else {
+        return "tree";
+    }
   }
+  public static int treeMax(TreeNode root) {
+    if (root == null) {
+        return Integer.MIN_VALUE;
+    }
+
+    return Math.max(root.data,
+           Math.max(treeMax(root.left), treeMax(root.right)));
+}
+
+public static int treeMin(TreeNode root) {
+    if (root == null) {
+        return Integer.MAX_VALUE;
+    }
+
+    return Math.min(root.data,
+           Math.min(treeMin(root.left), treeMin(root.right)));
+}
 
   /**
    * Returns which has a higher average value: the given linked list or
@@ -136,6 +231,40 @@ public class StudyGuide {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
+       ListNode current = head;
+    double sum = 0;
+    int count = 0;
+
+    while (current != null) {
+        sum += current.data;
+        count++;
+        current = current.next;
+    }
+
+    double listAverage = sum / count;
+    double treeAverage = treeSum(root) / treeCount(root);
+
+    if (listAverage > treeAverage) {
+        return "list";
+    } else {
+        return "tree";
+    }
   }
+public static double treeSum(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+
+    return root.data + treeSum(root.left)
+                     + treeSum(root.right);
 }
+
+public static int treeCount(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+
+    return 1 + treeCount(root.left)
+             + treeCount(root.right);
+}
+  }
