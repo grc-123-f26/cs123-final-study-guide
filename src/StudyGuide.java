@@ -96,7 +96,14 @@ public class StudyGuide {
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
   public static int sumOddBranches(TreeNode root) {
-    return 0;
+    if (root == null || (root.left == null && root.right == null)) {
+      return 0;
+    }
+    int sum = sumOddBranches(root.left) + sumOddBranches(root.right);
+    if (root.data % 2 != 0) {
+      sum += root.data;
+    }
+    return sum;
   }
 
   /**
