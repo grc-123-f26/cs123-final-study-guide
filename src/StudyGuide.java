@@ -140,8 +140,20 @@ public class StudyGuide {
    * @return a map from each value in the list to its number of occurrences
    */
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
+    //create hashmap to put ints
+    //key is val from linked list, and value is occurrence
+    //if key doesn't exist, add it to map, value is 1, else getKey + 1; 
     Map<Integer, Integer> myMap = new HashMap<>();
-    
+    if (head == null) return null;
+    ListNode c = head;
+    while (c != null) {
+      if (!myMap.containsKey(c.data)) {
+        myMap.put(c.data, 1);
+        } else {
+          myMap.put(c.data, myMap.get(c.data) + 1);
+      }
+      c = c.next;
+    }
     return myMap;
   }
 
