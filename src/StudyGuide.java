@@ -148,7 +148,39 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+    int listMin = head.data;
+    int listMax = head.data;
+    ListNode current = head;
+    while (current != null) {
+      listMin = Math.min(listMin, current.data);
+      listMax = Math.max(listMax, current.data);
+      current = current.next;
+    }
+    int listRange = listMax - listMin;
+    int treeRange = treeMax(root) - treeMin(root);
+    return listRange > treeRange ? "list" : "tree";
+  }
+
+  private static int treeMin(TreeNode root) {
+    int min = root.data;
+    if (root.left != null) {
+      min = Math.min(min, treeMin(root.left));
+    }
+    if (root.right != null) {
+      min = Math.min(min, treeMin(root.right));
+    }
+    return min;
+  }
+
+  private static int treeMax(TreeNode root){
+    int max = root.data;
+    if (root.left != null) {
+      max = Math.max(max, treeMax(root.left));
+    }
+    if (root.right != null) {
+      max = Math.max(max, treeMax(root.right));
+    }
+    return max;
   }
 
   /**
