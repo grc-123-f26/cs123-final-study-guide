@@ -47,7 +47,6 @@ public class StudyGuide {
   public static int maxOfLastThree(ListNode head) {
     if (head == null) return 0;
     ListNode c = head;
-    int max = c.data;
     int count = 0;
     while (c != null) {
       count++;
@@ -57,9 +56,14 @@ public class StudyGuide {
     int index = 0;
     while (index != count - 3) {
       c = c.next;
+      index++;
+    }
+    int max = c.data;
+    while (c != null) {
       if (c.data > max) {
         max = c.data;
       }
+      c = c.next;
     }
     return max;
   }
