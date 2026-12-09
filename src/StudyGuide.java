@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -118,7 +119,13 @@ public class StudyGuide {
    * @return a map from each value in the list to its number of occurrences
    */
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
-    return null;
+    Map<Integer, Integer> counts = new HashMap<>();
+    ListNode current = head;
+    while (current != null){
+      counts.put(current.data, counts.getOrDefault(current.data, 0) + 1);
+      current = current.next; 
+    }
+    return counts;
   }
 
   /**
