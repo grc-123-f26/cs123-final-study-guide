@@ -44,6 +44,7 @@ public class StudyGuide {
    *             contain at least 4 values
    * @return the largest of the last 3 values in the list
    */
+
   public static int maxOfLastThree(ListNode head) {
     int length = 0;
     ListNode curr = head;
@@ -56,7 +57,7 @@ public class StudyGuide {
       int largest = Integer.MIN_VALUE;
       int index = 0;
       while(curr != null) {
-        if(index >= length - 3 && curr.data > largest) {
+        if(index >= length - 3 && curr.data > largest) { // I wrote the wrong value as I searched for the last 4 values instead of 3
           largest = curr.data;
         }
         index++;
@@ -84,7 +85,15 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+    if(root == null) { return 0; }
+    int sum = 0;
+    
+    if(root.left == null && root.right == null) {
+      if(root.data % 2 == 0) {
+        sum += root.data;
+      }
+    }
+      return sum + sumEvenLeaves(root.left) + sumEvenLeaves(root.right);
   }
 
   /**
